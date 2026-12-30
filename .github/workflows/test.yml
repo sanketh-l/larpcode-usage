@@ -1,0 +1,34 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }} on Windows
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [24]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      # The test suite uses only Node built-ins (node:sqlite, node:test, ...),
+      # so no npm install is needed. Electron / electron-builder devDependencies
+      # are only required to run or build the desktop shell.
+      - name: Run test suite
+        run: npm test
+        env:
+          NO_COLOR: "1"

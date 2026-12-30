@@ -1,5 +1,7 @@
 # LarpCode Usage
 
+[![Tests](https://github.com/sanketh-l/larpcode-usage/actions/workflows/test.yml/badge.svg)](https://github.com/sanketh-l/larpcode-usage/actions/workflows/test.yml)
+
 Local-first Windows dashboard and durable ledger for LarpCode token usage.
 
 **Open source under the [MIT License](LICENSE).** Repo: [`sanketh-l/larpcode-usage`](https://github.com/sanketh-l/larpcode-usage) — download the prebuilt Windows installer from [Releases](https://github.com/sanketh-l/larpcode-usage/releases/latest).
@@ -235,6 +237,7 @@ In the UI, **Records** exposes "Export CSV" / "Export JSON" plus "Daily CSV" and
 larpcode-usage/
 ├─ LICENSE                    MIT License
 ├─ .gitignore                 excludes node_modules, dist, data, SQLite files, logs
+├─ .github/workflows/test.yml CI: npm test on windows-latest + Node 24
 ├─ package.json               scripts (start/server/desktop/test/sync/build:installer), electron-builder build block, Node ≥ 24
 ├─ DESIGN.md                  design system: Vermilion Almanac tokens, typography, layout, components, charts
 ├─ PRODUCT.md, CONTRACT.md    product brief and authoritative build contract
@@ -280,6 +283,8 @@ npm test
 ```
 
 Runs `node --test "tests/*.test.js"` on Node's built-in test runner: **7 test files, 116 tests**. Every test uses temp directories, a temp `LARPCODE_DB`, a temp data directory and port `0` — the real ledger and real LarpCode database are never touched.
+
+GitHub Actions runs the same suite on `windows-latest` with Node 24 for every push to `main` and every pull request (`.github/workflows/test.yml`; no `npm install` is needed because the tests use only Node built-ins).
 
 | File | Tests | Covers |
 |---|---|---|
