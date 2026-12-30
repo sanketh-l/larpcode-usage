@@ -1,0 +1,1047 @@
+/* ==========================================================================
+   LarpCode Usage — tools.css  (Redesign v2 · "The Vermilion Almanac")
+   Agents & Tools — the apparatus index: sort toolbar on paper, tool ledger
+   plate, flat category register, agent plates, skill/MCP lists, daily chart.
+   Every colour resolves through tokens.css; every top-level selector is
+   scoped to .tl-* (or [data-page="tools"]).
+   ========================================================================== */
+
+.tl-page {
+  gap: 22px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tl-muted {
+  color: var(--muted);
+}
+
+.tl-mono {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+}
+
+.tl-none {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.tl-muted-note {
+  margin: 0;
+  padding: 8px 0 4px;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   1. Summary ledger strip
+   -------------------------------------------------------------------------- */
+
+.tl-stats {
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  padding: 15px 0 14px;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.tl-stats .tl-stat {
+  gap: 3px;
+  min-width: 0;
+  padding: 2px 18px;
+}
+
+.tl-stat .stat__label {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.tl-stat__value {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "tnum" 1;
+  overflow-wrap: anywhere;
+}
+
+.tl-stat__meta {
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.tl-stat--primary .tl-stat__value {
+  color: var(--ink);
+}
+
+.tl-stat--alert .tl-stat__value {
+  color: var(--danger);
+}
+
+/* --------------------------------------------------------------------------
+   2. Section toolbar + sort
+   -------------------------------------------------------------------------- */
+
+.tl-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.tl-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 20px;
+  min-width: 0;
+  padding: 12px 0 11px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.tl-toolbar__head {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tl-toolbar__title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.tl-toolbar__sub {
+  margin: 0;
+}
+
+.tl-sort {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tl-sort__label {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tl-sort__select {
+  min-width: 112px;
+  height: 30px;
+  border-color: var(--line-strong);
+  background-color: var(--sheet);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* --------------------------------------------------------------------------
+   3. Plates, card heads, grid
+   -------------------------------------------------------------------------- */
+
+.tl-card {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.tl-card__head {
+  gap: 4px 14px;
+  margin-bottom: 14px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tl-card__heading {
+  display: flex;
+  flex: 1 1 200px;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tl-card__sub {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.tl-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.tl-grid > * {
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. Tool ledger plate
+   -------------------------------------------------------------------------- */
+
+.tl-tools-card {
+  min-width: 0;
+}
+
+.tl-tools-card.card--flush {
+  padding: 0;
+  overflow: hidden;
+}
+
+.tl-tools-card .table-wrap {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.tl-table {
+  width: 100%;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.tl-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tl-tools-card .tl-table-wrap {
+  max-height: 620px;
+  overflow: auto;
+}
+
+.tl-tools-table {
+  min-width: 820px;
+}
+
+.tl-tools-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 9px 10px;
+  background: var(--sheet-2);
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.tl-tools-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.tl-tools-table th:first-child,
+.tl-tools-table td:first-child {
+  padding-left: 18px;
+}
+
+.tl-tools-table th:last-child,
+.tl-tools-table td:last-child {
+  padding-right: 18px;
+}
+
+.tl-tools-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tl-tools-table td.num {
+  white-space: nowrap;
+}
+
+.tl-tool {
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.tl-tool-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tl-tool-name {
+  min-width: 0;
+  max-width: 280px;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tl-badge {
+  padding: 2px 6px;
+  border-radius: var(--r-xs);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+}
+
+.tl-badge-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 20px;
+}
+
+.tl-badge-cell .tl-badge {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.tl-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  min-width: 88px;
+}
+
+.tl-metric__value {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "tnum" 1;
+  white-space: nowrap;
+}
+
+.tl-share {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+.tl-metric .tl-share {
+  width: 88px;
+  height: 3px;
+}
+
+.tl-share--lg {
+  height: 7px;
+}
+
+.tl-share__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--clay-500);
+  transition: width var(--dur-slow) var(--ease-out);
+}
+
+.tl-tools-card .empty {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   5. Categories + daily chart plates
+   -------------------------------------------------------------------------- */
+
+.tl-chart-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px 22px 18px;
+}
+
+.tl-chart {
+  min-width: 0;
+}
+
+.tl-categories,
+.tl-daily {
+  min-width: 0;
+}
+
+.tl-chart-host {
+  min-width: 0;
+}
+
+.tl-daily .tl-chart-host {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.tl-daily .col-chart__plot,
+.tl-daily .col-chart__labels {
+  justify-content: space-around;
+}
+
+.tl-daily .col-chart__bar,
+.tl-daily .col-chart__label {
+  max-width: 56px;
+}
+
+.tl-cats {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tl-cat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "name fig"
+    "bar bar";
+  align-items: center;
+  gap: 6px 14px;
+  min-width: 0;
+  padding: 9px 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tl-cat:last-child {
+  padding-bottom: 2px;
+  border-bottom: 0;
+}
+
+.tl-cat__main {
+  display: flex;
+  grid-area: name;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tl-cat-tile {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+}
+
+.tl-cat-tile svg {
+  display: block;
+}
+
+.tl-cat__name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tl-cat__fig {
+  display: flex;
+  grid-area: fig;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tl-cat__count {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.tl-cat__pct {
+  min-width: 42px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tl-cat .tl-share,
+.tl-cat__bar {
+  grid-area: bar;
+  height: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   6. Agents section + plates
+   -------------------------------------------------------------------------- */
+
+.tl-agents,
+.tl-agents-card {
+  min-width: 0;
+}
+
+.tl-agents {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tl-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 14px;
+  min-width: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.tl-section-head__main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  min-width: 0;
+}
+
+.tl-section-title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.tl-section-sub {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.tl-agents__grid,
+.tl-agents-table {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.tl-agent {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px 20px 14px;
+}
+
+.tl-agent__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-width: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tl-agent__name {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.tl-agent__chip {
+  height: 20px;
+  padding: 0 7px;
+  border-color: var(--line);
+  background: var(--sheet-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+.tl-token {
+  min-width: 0;
+}
+
+.tl-token-cell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tl-agent__metric {
+  align-items: stretch;
+  gap: 7px;
+  min-width: 0;
+  padding: 13px 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tl-token-cell__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tl-agent__metric-label {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tl-agent__metric-figs {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tl-token-cell__val {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "tnum" 1;
+  white-space: nowrap;
+}
+
+.tl-token-cell__pct {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tl-agent__facts {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 3px 0 0;
+}
+
+.tl-fact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 14px;
+  min-width: 0;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.tl-fact:last-child {
+  padding-bottom: 2px;
+  border-bottom: 0;
+}
+
+.tl-fact__label {
+  margin: 0;
+  min-width: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.tl-fact__value {
+  margin: 0;
+  min-width: 0;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: right;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "tnum" 1;
+  white-space: nowrap;
+}
+
+.tl-fact__value--alert {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   7. Main vs subagent plate
+   -------------------------------------------------------------------------- */
+
+.tl-super-card {
+  min-width: 0;
+  padding: 20px 22px 16px;
+}
+
+.tl-super {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 16px 28px;
+  min-width: 0;
+}
+
+.tl-super__row {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.tl-super__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-width: 0;
+}
+
+.tl-super__name {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.tl-super__share {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.tl-super .tl-share--lg {
+  height: 6px;
+}
+
+.tl-super__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 14px;
+  min-width: 0;
+  margin: 2px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.tl-super .tl-fact {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 2px;
+  padding: 0;
+  border-bottom: 0;
+}
+
+.tl-super .tl-fact__value {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 12.5px;
+  text-align: left;
+  text-overflow: ellipsis;
+}
+
+.tl-super__note {
+  margin: 14px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   8. Skills + MCP ledger cards
+   -------------------------------------------------------------------------- */
+
+.tl-mini,
+.tl-mini-card,
+.tl-skills,
+.tl-mcp {
+  min-width: 0;
+}
+
+.tl-mini-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px 12px;
+}
+
+.tl-mini-card .table-wrap {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.tl-mini-table {
+  width: 100%;
+  min-width: 0;
+  font-size: 12.5px;
+}
+
+.tl-mini-table th {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tl-mini-table td {
+  padding: 8px 8px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.tl-mini-table th:first-child,
+.tl-mini-table td:first-child {
+  padding-left: 0;
+  white-space: normal;
+}
+
+.tl-mini-table th:last-child,
+.tl-mini-table td:last-child {
+  padding-right: 0;
+}
+
+.tl-mini-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tl-mono-name {
+  display: inline-block;
+  min-width: 0;
+  max-width: 26ch;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
+   9. Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .tl-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .tl-tools-card .tl-table-wrap {
+    max-height: 520px;
+  }
+
+  .tl-super__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tl-stats .tl-stat {
+    padding: 2px 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .tl-page {
+    gap: 18px;
+  }
+
+  .tl-chart-card,
+  .tl-super-card,
+  .tl-mini-card {
+    padding: 16px 14px 12px;
+  }
+
+  .tl-agent {
+    padding: 15px 14px 11px;
+  }
+
+  .tl-toolbar {
+    align-items: flex-start;
+    gap: 9px 12px;
+  }
+
+  .tl-toolbar__title {
+    font-size: 1.35rem;
+  }
+
+  .tl-sort {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .tl-sort__select {
+    min-width: 126px;
+  }
+
+  .tl-stat__value {
+    font-size: 1.75rem;
+  }
+
+  .tl-tools-table th:first-child,
+  .tl-tools-table td:first-child {
+    padding-left: 14px;
+  }
+
+  .tl-tools-table th:last-child,
+  .tl-tools-table td:last-child {
+    padding-right: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .tl-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tl-stats .tl-stat {
+    padding: 2px 10px;
+  }
+
+  .tl-stats > .tl-stat:nth-child(even) {
+    border-inline-start: 1px solid var(--line);
+  }
+
+  .tl-stats > .tl-stat:nth-child(odd) {
+    border-inline-start: 0;
+  }
+
+  .tl-stats > .tl-stat:nth-child(n + 3) {
+    padding-top: 11px;
+    border-top: 1px solid var(--line);
+  }
+
+  .tl-section-title {
+    font-size: 1.3rem;
+  }
+
+  .tl-mono-name {
+    max-width: 19ch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-share__fill {
+    transition: none;
+  }
+}

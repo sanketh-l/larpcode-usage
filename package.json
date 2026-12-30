@@ -1,0 +1,78 @@
+{
+  "name": "larpcode-usage",
+  "productName": "LarpCode Usage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-first LarpCode token usage dashboard and durable ledger",
+  "author": "LarpCode",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sanketh-l/larpcode-usage.git"
+  },
+  "homepage": "https://github.com/sanketh-l/larpcode-usage#readme",
+  "bugs": {
+    "url": "https://github.com/sanketh-l/larpcode-usage/issues"
+  },
+  "main": "src/desktop/main.js",
+  "scripts": {
+    "start": "node scripts/start.js",
+    "server": "node src/server/server.js",
+    "desktop": "electron .",
+    "test": "node --test \"tests/*.test.js\"",
+    "sync": "node scripts/sync-once.js",
+    "build:installer": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "build": {
+    "appId": "com.larpcode.usage",
+    "productName": "LarpCode Usage",
+    "copyright": "Copyright (c) 2026 LarpCode",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "public/**/*",
+      "scripts/sync-once.js",
+      "package.json",
+      "!tests/**/*",
+      "!data/**/*",
+      "!docs/**/*",
+      "!dist/**/*",
+      "!build/**/*",
+      "!**/*.log",
+      "!**/*.tmp"
+    ],
+    "asar": false,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "public/assets/icon.ico",
+      "artifactName": "LarpCode-Usage-Setup-${version}.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "LarpCode Usage",
+      "uninstallDisplayName": "LarpCode Usage",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

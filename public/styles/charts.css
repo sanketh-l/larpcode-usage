@@ -1,0 +1,1109 @@
+/* LarpCode Usage — charts.css
+   The Vermilion Almanac · chart primitives (ART-DIRECTION §7).
+   Every colour resolves through tokens.css; no raw colour literals live here.
+   DOM contracts live in public/js/charts.js. */
+
+/* ===========================================================================
+   1. Shared chart primitives
+   =========================================================================== */
+
+.chart {
+  position: relative;
+  min-width: 0;
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.chart svg {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.chart__empty {
+  padding: 26px 16px;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+/* Reset native button chrome inside charts (zero specificity so the
+   per-chart cell / bar classes below always win). */
+:where(.chart) button {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(.chart) button::-moz-focus-inner {
+  padding: 0;
+  border: 0;
+}
+
+/* Keyboard focus for every interactive mark. Hover rules below refuse to
+   replace this outline (they carry :not(:focus-visible)). */
+.chart :where(button, [tabindex]):focus-visible {
+  outline: 2px solid var(--clay-500);
+  outline-offset: 2px;
+  z-index: 3;
+}
+
+/* Shared legend treatment (base.css carries layout + swatch size). */
+.chart .legend {
+  gap: 6px 16px;
+}
+
+.chart .legend__item {
+  gap: 7px;
+}
+
+.chart .legend__label {
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.chart .legend__value {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  white-space: nowrap;
+}
+
+.chart .legend__pct {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  white-space: nowrap;
+}
+
+/* The one authored motion moment: cells stamp in, bars grow from baseline. */
+@keyframes cell-in {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes bar-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes line-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ===========================================================================
+   2. Dot calendar — .chart.dot-cal
+   =========================================================================== */
+
+.dot-cal {
+  --cell: 15px;
+  --gap: 4px;
+  --dow-w: 30px;
+  --dow-gap: 8px;
+  --cell-radius: var(--r-xs);
+}
+
+.dot-cal__scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 5px 5px 8px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dot-cal__inner {
+  display: inline-block;
+  min-width: 100%;
+  padding-right: 16px;
+  vertical-align: top;
+}
+
+.dot-cal__months {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--cell);
+  gap: var(--gap);
+  height: 18px;
+  margin-left: calc(var(--dow-w) + var(--dow-gap));
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Labels sit over their week column and read rightwards into the empty
+   columns that follow (months are always >= 4 weeks apart). */
+.dot-cal__month {
+  width: var(--cell);
+  overflow: visible;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.dot-cal__body {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--dow-gap);
+}
+
+.dot-cal__weekdays {
+  display: grid;
+  flex: none;
+  grid-template-rows: repeat(7, var(--cell));
+  gap: var(--gap);
+  width: var(--dow-w);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.dot-cal__weekday {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: var(--cell);
+  padding-right: 1px;
+  white-space: nowrap;
+}
+
+.dot-cal__grid {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(7, var(--cell));
+  grid-auto-flow: column;
+  grid-auto-columns: var(--cell);
+  gap: var(--gap);
+}
+
+.dot-cal__cell {
+  position: relative;
+  display: block;
+  width: var(--cell);
+  height: var(--cell);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cell-radius);
+  background: var(--heat-0);
+  cursor: default;
+  animation: cell-in 420ms var(--ease-spring) both;
+  animation-delay: calc(var(--i, 0) * 8ms);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    outline-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.dot-cal__cell[data-level="0"] {
+  background: var(--heat-0);
+}
+
+.dot-cal__cell[data-level="1"] {
+  background: var(--heat-1);
+}
+
+.dot-cal__cell[data-level="2"] {
+  background: var(--heat-2);
+}
+
+.dot-cal__cell[data-level="3"] {
+  background: var(--heat-3);
+}
+
+.dot-cal__cell[data-level="4"] {
+  background: var(--heat-4);
+}
+
+.dot-cal__cell[data-level="-1"] {
+  background: transparent;
+  pointer-events: none;
+  cursor: default;
+  animation: none;
+}
+
+.dot-cal__cell:is(button) {
+  cursor: pointer;
+}
+
+.dot-cal__cell:hover:not([data-level="-1"]) {
+  transform: scale(1.18);
+  z-index: 1;
+}
+
+.dot-cal__cell:hover:not([data-level="-1"]):not(:focus-visible):not(.is-selected):not([aria-pressed="true"]) {
+  outline: 1.5px solid var(--ink-2);
+  outline-offset: 2px;
+}
+
+.chart .dot-cal__cell.is-selected,
+.chart .dot-cal__cell[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink);
+  z-index: 2;
+}
+
+.chart .dot-cal__cell.is-selected:focus-visible,
+.chart .dot-cal__cell[aria-pressed="true"]:focus-visible {
+  outline-offset: 5px;
+}
+
+.dot-cal__empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--sheet) 88%, transparent);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: var(--tracking-label);
+  text-align: center;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* ===========================================================================
+   3. Hour dots — .chart.hour-dots-wrap > .hour-dots__scroll
+   =========================================================================== */
+
+.hour-dots__scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 5px 5px 8px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hour-dots {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  min-width: 380px;
+  max-width: 428px;
+  margin-inline: auto;
+}
+
+.hour-dots__cell {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: var(--heat-0);
+  cursor: default;
+  animation: cell-in 420ms var(--ease-spring) both;
+  animation-delay: calc(var(--i, 0) * 8ms);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    outline-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.hour-dots__cell[data-level="0"] {
+  background: var(--heat-0);
+}
+
+.hour-dots__cell[data-level="1"] {
+  background: var(--heat-1);
+}
+
+.hour-dots__cell[data-level="2"] {
+  background: var(--heat-2);
+}
+
+.hour-dots__cell[data-level="3"] {
+  background: var(--heat-3);
+}
+
+.hour-dots__cell[data-level="4"] {
+  background: var(--heat-4);
+}
+
+.hour-dots__cell:is(button) {
+  cursor: pointer;
+}
+
+.hour-dots__cell:hover {
+  transform: scale(1.16);
+  z-index: 1;
+}
+
+.hour-dots__cell:hover:not(:focus-visible):not(.is-selected):not([aria-pressed="true"]) {
+  outline: 1.5px solid var(--ink-2);
+  outline-offset: 2px;
+}
+
+.chart .hour-dots__cell.is-selected,
+.chart .hour-dots__cell[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink);
+  z-index: 2;
+}
+
+.chart .hour-dots__cell.is-selected:focus-visible,
+.chart .hour-dots__cell[aria-pressed="true"]:focus-visible {
+  outline-offset: 5px;
+}
+
+.hour-dots__labels {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  min-width: 380px;
+  max-width: 428px;
+  margin: 7px auto 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.hour-dots__label {
+  min-width: 0;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* ===========================================================================
+   4. Heat grid — .chart.heat-grid-wrap > .heat-grid__scroll > .heat-grid
+   =========================================================================== */
+
+.heat-grid__scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 5px 5px 8px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.heat-grid {
+  display: grid;
+  grid-template-columns: minmax(30px, auto) repeat(var(--heat-cols, 24), minmax(0, 1fr));
+  gap: 2px;
+  align-items: center;
+  min-width: 380px;
+}
+
+.heat-grid__colhead {
+  min-width: 0;
+  padding-bottom: 4px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: visible;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.heat-grid__corner {
+  min-height: 1px;
+  padding-bottom: 0;
+}
+
+.heat-grid__rowlabel {
+  min-width: 0;
+  padding-right: 8px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  text-align: right;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.heat-grid__cell {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 8px;
+  aspect-ratio: 1 / 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: var(--heat-0);
+  cursor: default;
+  animation: cell-in 420ms var(--ease-spring) both;
+  animation-delay: calc(var(--i, 0) * 8ms);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    outline-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.heat-grid__cell[data-level="0"] {
+  background: var(--heat-0);
+}
+
+.heat-grid__cell[data-level="1"] {
+  background: var(--heat-1);
+}
+
+.heat-grid__cell[data-level="2"] {
+  background: var(--heat-2);
+}
+
+.heat-grid__cell[data-level="3"] {
+  background: var(--heat-3);
+}
+
+.heat-grid__cell[data-level="4"] {
+  background: var(--heat-4);
+}
+
+.heat-grid__cell:is(button) {
+  cursor: pointer;
+}
+
+.heat-grid__cell:hover {
+  transform: scale(1.12);
+  z-index: 1;
+}
+
+.heat-grid__cell:hover:not(:focus-visible):not(.is-selected):not([aria-pressed="true"]) {
+  outline: 1.5px solid var(--ink-2);
+  outline-offset: 2px;
+}
+
+.chart .heat-grid__cell.is-selected,
+.chart .heat-grid__cell[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink);
+  z-index: 2;
+}
+
+.chart .heat-grid__cell.is-selected:focus-visible,
+.chart .heat-grid__cell[aria-pressed="true"]:focus-visible {
+  outline-offset: 5px;
+}
+
+/* Less → More scale legend rendered below the grid (decorative: cells carry
+   their own value labels). Same ramp, dimensions and mono 10px treatment as
+   the two calendar legends. */
+.heat-grid__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 8px;
+  padding-right: 4px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.heat-grid__legend-label {
+  white-space: nowrap;
+}
+
+.heat-grid__legend-label:first-child {
+  margin-right: 3px;
+}
+
+.heat-grid__legend-label:last-child {
+  margin-left: 3px;
+}
+
+.heat-grid__swatch {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--heat-0);
+}
+
+.heat-grid__swatch[data-level="0"] {
+  background: var(--heat-0);
+}
+
+.heat-grid__swatch[data-level="1"] {
+  background: var(--heat-1);
+}
+
+.heat-grid__swatch[data-level="2"] {
+  background: var(--heat-2);
+}
+
+.heat-grid__swatch[data-level="3"] {
+  background: var(--heat-3);
+}
+
+.heat-grid__swatch[data-level="4"] {
+  background: var(--heat-4);
+}
+
+/* ===========================================================================
+   5. Column chart — .chart.col-chart
+   =========================================================================== */
+
+.col-chart {
+  --col-bar: var(--clay-400);
+  --col-bar-hover: var(--clay-500);
+  --col-bar-active: var(--clay-600);
+}
+
+[data-theme="dark"] .col-chart {
+  --col-bar: var(--clay-500);
+  --col-bar-hover: var(--clay-600);
+  --col-bar-active: var(--clay-700);
+}
+
+.col-chart__scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 3px 5px 5px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Guarantee every column keeps a readable sliver + gap; scroll when the
+   card is too narrow (e.g. a 365-day range). */
+.col-chart__inner {
+  min-width: max(100%, calc(var(--col-n, 1) * 8px));
+}
+
+/* Bars and labels share identical flex sizing (gap, justify-content and
+   max-width) so each label cell is centred under its bar. `space-evenly`:
+   a single bar sits centred in the plot, 2–3 bars spread across the full
+   width at the cap, and dense series (slot < cap) fill edge to edge. */
+.col-chart__plot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-evenly;
+  gap: 4px;
+  padding-top: 8px;
+  border-bottom: 1px solid var(--line-strong);
+  background-image: repeating-linear-gradient(
+    to top,
+    color-mix(in srgb, var(--line) 60%, transparent) 0,
+    color-mix(in srgb, var(--line) 60%, transparent) 1px,
+    transparent 1px,
+    transparent 25%
+  );
+}
+
+.col-chart__bar {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 3px;
+  max-width: 48px;
+  min-height: 2px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 3px 3px 0 0;
+  background: var(--col-bar);
+  cursor: default;
+  transform-origin: bottom center;
+  animation: bar-grow 420ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 8ms);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    outline-color var(--dur-fast) var(--ease-out);
+}
+
+.col-chart__bar:is(button) {
+  cursor: pointer;
+}
+
+.col-chart__bar:hover {
+  background: var(--col-bar-hover);
+}
+
+.col-chart__bar:hover .col-chart__seg {
+  filter: brightness(1.06) saturate(1.04);
+}
+
+.chart .col-chart__bar[aria-pressed="true"],
+.chart .col-chart__bar.is-selected {
+  background: var(--col-bar-active);
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+  z-index: 2;
+}
+
+.col-chart__bar--zero {
+  min-height: 1px;
+  border-radius: 1px;
+  background: var(--line);
+  overflow: visible;
+}
+
+.col-chart__bar--zero:hover {
+  background: var(--faint);
+}
+
+.chart .col-chart__bar--zero[aria-pressed="true"],
+.chart .col-chart__bar--zero.is-selected {
+  background: var(--col-bar-active);
+}
+
+.col-chart__seg {
+  display: block;
+  flex: none;
+  width: 100%;
+  min-height: 1px;
+  background: var(--clay-500);
+  transition: filter var(--dur-fast) var(--ease-out);
+}
+
+.col-chart__labels {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 4px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+}
+
+/* Label cells mirror .col-chart__bar exactly (same flex, gap and max-width)
+   so each cell is centred under its bar. The text is absolutely centred on
+   the cell midpoint so it stays truly centred under the bar even when the
+   cell is narrower than the text (dense series); charts.js blanks the subset
+   that would sit closer than 12px to a neighbour or poke past the strip.
+   48px holds a 6-character date ("Dec 27" ≈ 37px at 10px mono) with headroom. */
+.col-chart__label {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 48px;
+  height: 1.3em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.col-chart__label-text {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* ===========================================================================
+   6. Stacked bar + legend — .chart.stacked-wrap
+   =========================================================================== */
+
+.stacked-wrap {
+  display: block;
+}
+
+.stacked {
+  display: flex;
+  gap: 2px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--tile);
+}
+
+.stacked__seg {
+  display: block;
+  flex: 0 1 auto;
+  height: 100%;
+  min-width: 2px;
+  transform-origin: left center;
+  animation: bar-grow-x 420ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 8ms);
+}
+
+.stacked__seg:first-child {
+  border-radius: var(--r-pill) 0 0 var(--r-pill);
+}
+
+.stacked__seg:last-child {
+  border-radius: 0 var(--r-pill) var(--r-pill) 0;
+}
+
+.stacked__seg:only-child {
+  border-radius: var(--r-pill);
+}
+
+.stacked-wrap > .chart__empty {
+  padding: 10px 2px 0;
+  font-size: 13px;
+  text-align: left;
+}
+
+.stacked__legend {
+  gap: 6px 16px;
+  margin-top: 12px;
+}
+
+/* ===========================================================================
+   7. Bar rows — .chart.bar-rows
+   =========================================================================== */
+
+.bar-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: minmax(84px, 150px) minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 6px 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.bar-row--button {
+  width: auto;
+  margin: 0 -8px;
+  padding: 6px 8px;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.bar-row--button:hover {
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+
+.bar-row--button:active {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.bar-row--button:hover .bar-row__fill {
+  filter: brightness(1.06) saturate(1.04);
+}
+
+.bar-row--button:focus-visible {
+  outline: 2px solid var(--clay-500);
+  outline-offset: 1px;
+}
+
+.bar-row__head {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.bar-row__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+
+.bar-row__sub {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.bar-row__track {
+  display: block;
+  height: 8px;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--tile);
+}
+
+.bar-row__fill {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: var(--r-pill);
+  background: var(--clay-500);
+  transform-origin: left center;
+  animation: bar-grow-x 420ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 8ms);
+  transition:
+    width var(--dur) var(--ease-out),
+    filter var(--dur-fast) var(--ease-out);
+}
+
+.bar-row__value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  min-width: 0;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.bar-row__num {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.bar-row__meta {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+@media (max-width: 560px) {
+  .bar-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "head value"
+      "track track";
+    gap: 6px 10px;
+  }
+
+  .bar-row__head {
+    grid-area: head;
+  }
+
+  .bar-row__value {
+    grid-area: value;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 2px 6px;
+  }
+
+  .bar-row__track {
+    grid-area: track;
+  }
+}
+
+/* ===========================================================================
+   8. Line chart — .chart.line-chart
+   =========================================================================== */
+
+.line-chart__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.line-chart__grid {
+  stroke: color-mix(in srgb, var(--line) 88%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  shape-rendering: crispEdges;
+}
+
+.line-chart__ylabel,
+.line-chart__xlabel {
+  fill: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.line-chart__area {
+  pointer-events: none;
+  animation: line-in 420ms var(--ease-out) both;
+}
+
+.line-chart__line {
+  fill: none;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  animation: line-in 420ms var(--ease-out) both;
+}
+
+.line-chart__dot {
+  cursor: default;
+  transition: stroke-width var(--dur-fast) var(--ease-out);
+  animation: line-in 420ms var(--ease-out) 140ms both;
+}
+
+.line-chart__dot:hover {
+  stroke-width: 3px;
+}
+
+.line-chart__legend {
+  gap: 6px 16px;
+  margin-top: 12px;
+}
+
+/* ===========================================================================
+   9. Sparkline — .chart.sparkline
+   =========================================================================== */
+
+.sparkline {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+.sparkline__svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.sparkline__area {
+  pointer-events: none;
+}
+
+.sparkline__line {
+  fill: none;
+  stroke-width: 1.75px;
+  vector-effect: non-scaling-stroke;
+}
+
+.sparkline.chart__empty,
+.sparkline .chart__empty {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 2px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1;
+  text-align: left;
+}
+
+/* ===========================================================================
+   10. Reduced motion
+   =========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .chart,
+  .chart *,
+  .chart *::before,
+  .chart *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

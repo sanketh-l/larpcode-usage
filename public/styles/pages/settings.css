@@ -1,0 +1,1122 @@
+/* ==========================================================================
+   LarpCode Usage — settings.css  (Redesign v2 · "The Vermilion Almanac")
+   Settings page · house rules of the almanac:
+   a lead data-source plate → local watch limits → weekly reset +
+   appearance plates → a clay save bar → a ledger-strip colophon.
+   Tokens only; every top-level selector is scoped to .st-*.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Form composition & shared plate chrome
+   -------------------------------------------------------------------------- */
+
+.st-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 22px;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+}
+
+.st-form :is(input, select, textarea, button, a, [tabindex]) {
+  scroll-margin-top: 96px;
+  scroll-margin-bottom: 24px;
+}
+
+.st-card--source,
+.st-card--limits,
+.st-savebar {
+  grid-column: 1 / -1;
+}
+
+.st-card {
+  min-width: 0;
+  padding: 20px 24px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--sheet);
+  box-shadow: var(--shadow-sm);
+}
+
+.st-card--source {
+  padding: 20px 26px 22px;
+  border-color: var(--line-strong);
+}
+
+.st-card--schedule,
+.st-card--appearance {
+  align-self: stretch;
+}
+
+.st-card--appearance {
+  display: flex;
+  flex-direction: column;
+}
+
+.st-card--appearance .st-quiet {
+  margin-top: auto;
+}
+
+.st-card__head {
+  align-items: flex-start;
+  gap: 10px 18px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.st-card__title-group {
+  display: flex;
+  align-items: flex-start;
+  flex: 1 1 300px;
+  gap: 12px;
+  min-width: 0;
+}
+
+.st-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--clay-50);
+  color: var(--clay-700);
+}
+
+.st-card__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.st-card__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.st-card__title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.st-card--source .st-card__title {
+  font-size: 1.5rem;
+}
+
+.st-card__desc {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.st-card__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.st-card__actions .badge {
+  gap: 4px;
+}
+
+.st-card__actions .badge svg {
+  flex: none;
+}
+
+.st-form .field__hint,
+.st-form .field__error {
+  margin: 0;
+}
+
+.st-card .field__error {
+  margin-top: -2px;
+  color: var(--danger);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.st-input {
+  width: 100%;
+  min-width: 0;
+}
+
+.st-card .st-input {
+  background-color: var(--paper);
+}
+
+.st-input--mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: -0.01em;
+}
+
+.st-intro {
+  margin: 0 0 18px;
+  max-width: 78ch;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.st-intro strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   2. Offline notice
+   -------------------------------------------------------------------------- */
+
+.st-offline {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.st-offline .link {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   3. Data source — lead plate: ledger rows + path & counts
+   -------------------------------------------------------------------------- */
+
+.st-ds-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: 16px 32px;
+  align-items: start;
+}
+
+.st-ds-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.st-ds-col--side {
+  gap: 12px;
+}
+
+.st-ds-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.st-ds-status .dot {
+  flex: none;
+  margin-top: 6px;
+}
+
+.st-ds-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--danger) 28%, var(--line));
+  border-radius: 10px;
+  background: var(--danger-bg);
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.st-ds-error > svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--danger);
+}
+
+.st-ds-error__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.st-ds-error__title {
+  color: var(--danger);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.st-ds-error__msg {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.st-kv {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.st-kv__row {
+  display: grid;
+  grid-template-columns: minmax(118px, 142px) minmax(0, 1fr);
+  gap: 2px 16px;
+  align-items: baseline;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.st-kv__label {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.st-kv__value {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.st-path {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  min-width: 0;
+}
+
+.st-path--action {
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+.st-path--action .st-path__text {
+  flex: 1 1 auto;
+}
+
+.st-path__text {
+  flex: 0 1 auto;
+  min-width: 0;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-ligatures: none;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.btn.st-copy {
+  flex: none;
+  width: 25px;
+  min-width: 25px;
+  height: 25px;
+  padding: 0;
+  color: var(--muted);
+}
+
+.btn.st-copy:hover:not([disabled]) {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--ink);
+}
+
+.st-size {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--sheet-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.st-sync-time {
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+.st-sync {
+  gap: 6px;
+}
+
+.st-ds-field {
+  margin: 0;
+}
+
+.st-ds-field .st-input {
+  height: 38px;
+}
+
+.st-counts {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.st-count {
+  min-width: 0;
+  padding: 9px 0 10px;
+}
+
+.st-count + .st-count {
+  border-top: 1px solid var(--line);
+}
+
+.st-count__title {
+  margin: 0 0 5px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.st-count__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+.st-count__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.st-count__num {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "tnum" 1;
+  overflow-wrap: anywhere;
+}
+
+.st-count__label {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.st-count-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.st-subnote {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.st-subnote svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Number fields with mono unit suffixes
+   -------------------------------------------------------------------------- */
+
+.st-number {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: 38px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.st-number:hover {
+  border-color: var(--ink-2);
+}
+
+.st-number:focus-within {
+  border-color: var(--clay-500);
+  box-shadow: var(--focus-ring);
+}
+
+.st-number .input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.st-number .input:focus {
+  outline: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.st-number__unit {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 0 10px;
+  background: var(--sheet-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.st-number--invalid,
+.st-number--invalid:hover {
+  border-color: var(--danger);
+}
+
+.st-number--invalid:focus-within {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--danger);
+}
+
+/* --------------------------------------------------------------------------
+   5. Local watch limits
+   -------------------------------------------------------------------------- */
+
+.st-limits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 24px;
+  align-items: start;
+}
+
+.st-budget-field {
+  gap: 7px;
+  min-width: 0;
+}
+
+.st-budget-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 20px;
+}
+
+.st-budget-label > span:first-child {
+  min-width: 0;
+}
+
+.st-tag {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 19px;
+  padding: 0 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--sheet-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.st-preview {
+  margin: 0;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.st-preview--invalid {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* --------------------------------------------------------------------------
+   6. Weekly reset
+   -------------------------------------------------------------------------- */
+
+.st-reset-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.st-reset-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.st-reset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+  align-items: start;
+}
+
+.st-reset-grid .st-input {
+  height: 38px;
+}
+
+.st-reset-hint {
+  margin: 0;
+}
+
+.st-reset-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  padding: 13px 0 12px;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
+}
+
+.st-reset-preview__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.st-reset-preview__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--clay-600);
+}
+
+.st-reset-preview__label {
+  margin: 0;
+  color: var(--clay-700);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.st-reset-preview__value {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  overflow-wrap: anywhere;
+}
+
+.st-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.st-info__icon {
+  display: inline-flex;
+  flex: none;
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   7. Appearance & refresh
+   -------------------------------------------------------------------------- */
+
+.st-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 18px 20px;
+  align-items: start;
+}
+
+.st-theme-seg {
+  display: inline-flex;
+  max-width: 100%;
+}
+
+.st-theme-seg .seg__btn {
+  min-width: 64px;
+  height: 30px;
+  padding: 0 11px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.st-refresh-field .st-number {
+  max-width: 230px;
+}
+
+.st-quiet {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.st-quiet__icon {
+  display: inline-flex;
+  flex: none;
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   8. Sticky clay save bar
+   -------------------------------------------------------------------------- */
+
+.st-savebar {
+  position: sticky;
+  top: 10px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px 10px 18px;
+  border: 0;
+  border-radius: var(--r-lg);
+  background: transparent;
+  box-shadow: none;
+}
+
+.st-savebar::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  bottom: -16px;
+  left: -40px;
+  z-index: -2;
+  border-radius: var(--r-xl);
+  background: var(--paper);
+  pointer-events: none;
+}
+
+.st-savebar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid color-mix(in srgb, var(--clay-500) 34%, var(--line));
+  border-radius: var(--r-lg);
+  background: var(--sheet);
+  box-shadow: var(--shadow-md);
+  pointer-events: none;
+}
+
+.st-banner {
+  width: 100%;
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+  align-items: flex-start;
+  font-size: 12.5px;
+}
+
+.st-banner > svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.st-banner__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.st-savebar__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  min-width: 0;
+}
+
+.st-savebar__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.st-savebar__state::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+
+.st-savebar__state--dirty {
+  color: var(--clay-700);
+  font-weight: 600;
+}
+
+.st-savebar__state--dirty::before {
+  background: var(--clay-500);
+}
+
+.st-savebar__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.st-savebar__actions .btn {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+.st-savebar__actions #st-save {
+  min-width: 136px;
+}
+
+/* --------------------------------------------------------------------------
+   9. About colophon — ledger strip
+   -------------------------------------------------------------------------- */
+
+.card.st-about {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding: 15px 2px 14px;
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.st-about__main {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  flex: 1 1 440px;
+  min-width: 0;
+}
+
+.st-about__icon {
+  display: inline-flex;
+  flex: none;
+  margin-top: 2px;
+  color: var(--clay-600);
+}
+
+.st-about__text {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.st-about__meta {
+  flex: none;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.st-about__tz {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.st-about__tz svg {
+  flex: none;
+}
+
+.st-about__tz strong {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   10. Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1149px) {
+  .st-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 999px) {
+  .st-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .st-card--source,
+  .st-card--limits,
+  .st-savebar {
+    grid-column: auto;
+  }
+
+  .st-ds-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .st-reset-preview__value {
+    font-size: 1.14rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .st-limits-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .st-budget-field {
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 680px) {
+  .st-kv__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .st-kv__label {
+    padding-top: 0;
+  }
+
+  .st-card__actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .st-card,
+  .st-card--source {
+    padding: 18px 16px 20px;
+  }
+
+  .st-card__icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .st-card__title,
+  .st-card--source .st-card__title {
+    font-size: 1.32rem;
+  }
+
+  .st-savebar {
+    bottom: 8px;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .st-savebar__actions {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .st-savebar__actions .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .st-savebar__actions #st-save {
+    min-width: 0;
+  }
+
+  .card.st-about {
+    padding: 14px 2px 13px;
+  }
+
+  .st-about__main {
+    flex-basis: 100%;
+  }
+
+  .st-about__meta {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .st-reset-grid {
+    gap: 10px;
+  }
+
+  .st-count__num {
+    font-size: 1.2rem;
+  }
+
+  .st-theme-seg {
+    width: 100%;
+  }
+
+  .st-theme-seg .seg__btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 8px;
+  }
+}
+
+@media (max-width: 1279px) {
+  .st-savebar::before {
+    top: -38px;
+    right: -28px;
+    left: -28px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .st-savebar::before {
+    top: -36px;
+    right: -24px;
+    left: -24px;
+  }
+}
+
+@media (max-width: 900px) {
+  .st-savebar::before {
+    top: -32px;
+    right: -20px;
+    left: -20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .st-savebar::before {
+    top: -28px;
+    right: -14px;
+    bottom: -12px;
+    left: -14px;
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-number,
+  .btn.st-copy,
+  .st-card__icon {
+    transition: none;
+  }
+}

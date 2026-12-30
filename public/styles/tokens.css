@@ -1,0 +1,194 @@
+/* ==========================================================================
+   LarpCode Usage — tokens.css  (Redesign v2 · "The Vermilion Almanac")
+   Single source of raw colour literals for the whole app.
+   Light is the default theme; [data-theme="dark"] is "Midnight Instrument".
+   ========================================================================== */
+
+:root {
+  /* --- Typography --------------------------------------------------------- */
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Instrument Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --text-2xs: 10px;
+  --text-xs: 11px;
+  --text-sm: 12.5px;
+  --text-base: 14px;
+  --text-md: 15px;
+  --text-lg: 17px;
+  --text-xl: 20px;
+  --text-2xl: 26px;
+  --text-3xl: 34px;
+  --text-4xl: 44px;
+  --text-5xl: 58px;
+  --tracking-label: .09em;
+  --tracking-tight: -.02em;
+
+  /* --- Radii (tighter, printerly) ----------------------------------------- */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+  --r-pill: 999px;
+
+  /* --- Spacing ------------------------------------------------------------ */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 40px;
+  --sp-9: 56px;
+
+  /* --- Elevation: quiet, print-like (light) ------------------------------- */
+  --shadow-sm: 0 1px 0 rgba(20, 22, 27, .04);
+  --shadow-md: 0 1px 2px rgba(20, 22, 27, .05), 0 10px 28px -16px rgba(20, 22, 27, .22);
+  --shadow-pop: 0 24px 64px -20px rgba(10, 12, 18, .50), 0 2px 6px rgba(10, 12, 18, .08);
+
+  /* --- Shell metrics ------------------------------------------------------ */
+  --rail-w: 236px;
+  --rail-w-collapsed: 68px;
+  --topbar-h: 104px;
+  --statusbar-h: 32px;
+
+  /* --- Motion ------------------------------------------------------------- */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 420ms;
+
+  /* --- Focus + texture ---------------------------------------------------- */
+  --focus-ring: 0 0 0 2px var(--paper), 0 0 0 4px var(--clay-500);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.25 6 7.75l3.5-3.5' fill='none' stroke='%235A606B' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------------------------------
+   Light theme — Chalk paper & ink
+   -------------------------------------------------------------------------- */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Chalk paper & ink — cooled chalk (hue ~75deg, chroma <3%) so it never reads as cream/beige */
+  --paper: #EDEEE9;
+  --paper-2: #E4E6DF;
+  --sheet: #F7F8F4;
+  --sheet-2: #F1F2ED;
+  --tile: #E0E2DB;
+  --tile-2: #D5D8D0;
+  --ink: #14161B;
+  --ink-2: #3A3E48;
+  --muted: #5A606B;
+  --faint: #8A909B;
+  --line: #D7D9D1;
+  --line-strong: #BBC0B5;
+
+  /* Vermilion (clay) ink ramp */
+  --clay-50: #FDEDE6;
+  --clay-100: #FAD8CA;
+  --clay-200: #F5B9A3;
+  --clay-300: #EE9579;
+  --clay-400: #E87554;
+  --clay-500: #DF5736;
+  --clay-600: #BC3E23;
+  --clay-700: #9A2F18;
+  --clay-ink: #190C07;
+
+  /* Heat matrix (dot grid) */
+  --heat-0: #DEE1D8;
+  --heat-1: #F6C6B2;
+  --heat-2: #EF9A7C;
+  --heat-3: #E0653F;
+  --heat-4: #8C2A15;
+
+  /* Indigo instrument slab */
+  --indigo-950: #0E1120;
+  --indigo-900: #151A2E;
+  --indigo-800: #242B4A;
+  --indigo-300: #B9C0FF;
+  --indigo-200: #DEE2FF;
+  --indigo-400: #8792F0;
+  --indigo-muted: #8F96BE;
+
+  /* Semantic state */
+  --good: #1E6B4E;
+  --good-bg: #DCEFE5;
+  --warn: #875708;
+  --warn-bg: #F7E9CC;
+  --danger: #AE2A1B;
+  --danger-bg: #F9DED7;
+  --info: #2F48A6;
+  --info-bg: #E1E6FA;
+  --gold: #D9A441;
+
+  /* Select chevron ink follows the theme's muted tone (no raw hex in base.css) */
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.25 6 7.75l3.5-3.5' fill='none' stroke='%235A606B' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------------------------------
+   Dark theme — "Midnight Instrument"
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #0E1017;
+  --paper-2: #0A0C12;
+  --sheet: #151924;
+  --sheet-2: #1A1F2C;
+  --tile: #1C2131;
+  --tile-2: #252B3D;
+  --ink: #F2EFE6;
+  --ink-2: #C7C5BE;
+  --muted: #8F95A3;
+  --faint: #5C6373;
+  --line: #232939;
+  --line-strong: #343C54;
+
+  --clay-50: #2B1711;
+  --clay-100: #3C1E15;
+  --clay-200: #5A2A1B;
+  --clay-300: #8A3D25;
+  --clay-400: #C25532;
+  --clay-500: #FF7A52;
+  --clay-600: #FF9272;
+  --clay-700: #FFB199;
+  --clay-ink: #1B0D08;
+
+  --heat-0: #1A1F2E;
+  --heat-1: #4B2A20;
+  --heat-2: #7E3B25;
+  --heat-3: #C6542F;
+  --heat-4: #FF8F68;
+
+  --indigo-950: #080A10;
+  --indigo-900: #0F1320;
+  --indigo-800: #1E2438;
+  --indigo-300: #BFC5FF;
+  --indigo-200: #E0E3FF;
+  --indigo-400: #8C96F5;
+  --indigo-muted: #8F96BE;
+
+  --good: #6FD3A3;
+  --good-bg: #12291F;
+  --warn: #F0BE63;
+  --warn-bg: #30250F;
+  --danger: #FF9384;
+  --danger-bg: #341814;
+  --info: #A5B2FF;
+  --info-bg: #1A2142;
+  --gold: #E8B454;
+
+  /* Dark surfaces carry slightly stronger elevation */
+  --shadow-sm: 0 1px 0 rgba(0, 0, 0, .40);
+  --shadow-md: 0 12px 32px -16px rgba(0, 0, 0, .70);
+  --shadow-pop: 0 24px 64px -16px rgba(0, 0, 0, .75);
+
+  /* Chevron ink for midnight surfaces */
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.25 6 7.75l3.5-3.5' fill='none' stroke='%238F95A3' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}

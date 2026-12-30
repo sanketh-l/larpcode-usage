@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#EDEEE9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E1017" media="(prefers-color-scheme: dark)">
+  <title>LarpCode Usage</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/shell.css">
+  <link rel="stylesheet" href="styles/charts.css">
+  <link rel="stylesheet" href="styles/pages/overview.css">
+  <link rel="stylesheet" href="styles/pages/usage.css">
+  <link rel="stylesheet" href="styles/pages/activity.css">
+  <link rel="stylesheet" href="styles/pages/sessions.css">
+  <link rel="stylesheet" href="styles/pages/models.css">
+  <link rel="stylesheet" href="styles/pages/tools.css">
+  <link rel="stylesheet" href="styles/pages/records.css">
+  <link rel="stylesheet" href="styles/pages/settings.css">
+</head>
+<body>
+  <button type="button" id="skip-link" class="skip-link">Skip to main content</button>
+  <div id="app" class="app">
+    <aside id="rail" class="rail" aria-label="Primary navigation"></aside>
+    <div class="shell">
+      <header id="topbar" class="topbar"></header>
+      <main id="view" class="view" tabindex="-1"></main>
+      <footer id="statusbar" class="statusbar" aria-label="Ledger status"></footer>
+    </div>
+  </div>
+  <div id="drawer-root" class="drawer-root" hidden></div>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:24px">LarpCode Usage needs JavaScript enabled.</p></noscript>
+  <script type="module" src="js/core.js"></script>
+</body>
+</html>

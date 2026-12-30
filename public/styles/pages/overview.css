@@ -1,0 +1,1775 @@
+/* ==========================================================================
+   LarpCode Usage — overview.css  (Redesign v2 · "The Vermilion Almanac")
+   Overview page · "The Frontispiece": activity plate + indigo budget slab →
+   ledger strip → attribution & margin-note plates → daily rhythm plate.
+   Every colour resolves through tokens.css; every top-level selector is
+   scoped to .ov-* (or [data-page="overview"]).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Page frame + hero grid
+   -------------------------------------------------------------------------- */
+
+.ov-page {
+  gap: 22px;
+}
+
+.ov-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.ov-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. Activity calendar plate — the frontispiece figure
+   -------------------------------------------------------------------------- */
+
+.card.ov-calendar {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px 26px 10px;
+}
+
+.ov-cal__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-width: 0;
+}
+
+.ov-cal__title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.ov-cal__range {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  max-width: 100%;
+  margin-left: auto;
+}
+
+.ov-cal__headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 24px;
+  min-width: 0;
+  margin-top: 6px;
+}
+
+.ov-cal__total {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ov-cal__total-label {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.ov-cal__total-key {
+  color: var(--clay-600);
+}
+
+.ov-cal__figure {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "tnum" 1;
+  font-optical-sizing: auto;
+  overflow-wrap: anywhere;
+}
+
+.ov-cal__mix {
+  display: flex;
+  flex: 0 1 270px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  min-width: 150px;
+  max-width: 100%;
+  margin-left: auto;
+  padding-bottom: 4px;
+}
+
+.ov-cal__mix-note {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-align: right;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.ov-cal__mix-bar {
+  width: 100%;
+  min-width: 0;
+}
+
+.ov-cal__streaks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  min-width: 0;
+  margin-top: 8px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.ov-cal__streak strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.ov-cal__sep {
+  color: var(--faint);
+}
+
+.ov-cal__host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 12px 24px;
+  min-width: 0;
+  margin-top: 6px;
+  margin-bottom: 4px;
+}
+
+.ov-cal__cal {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ov-cal__cal .dot-cal {
+  --cell: 15px;
+  --gap: 4px;
+}
+
+.ov-cal__cal .dot-cal__scroll {
+  padding: 4px 4px 5px;
+}
+
+.ov-cal__cal .dot-cal__inner {
+  padding-right: 16px;
+}
+
+.ov-cal__aside {
+  display: flex;
+  flex: 1 1 240px;
+  align-items: stretch;
+  min-width: 0;
+  max-width: 100%;
+  border-left: 1px solid var(--line);
+}
+
+.ov-cal__aside-item {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 4px 0 4px 18px;
+}
+
+.ov-cal__aside-item + .ov-cal__aside-item {
+  margin-left: 18px;
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+
+.ov-cal__aside-label {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.ov-cal__aside-value {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.ov-cal__aside-meta {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.ov-cal__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-width: 0;
+  margin-top: auto;
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
+}
+
+.ov-cal__legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ov-cal__legend > span:first-child {
+  margin-right: 3px;
+}
+
+.ov-cal__legend > span:last-child {
+  margin-left: 3px;
+}
+
+.ov-cal__legend .ov-heat {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--heat-0);
+}
+
+.ov-cal__legend .ov-heat[data-level="0"] {
+  background: var(--heat-0);
+}
+
+.ov-cal__legend .ov-heat[data-level="1"] {
+  background: var(--heat-1);
+}
+
+.ov-cal__legend .ov-heat[data-level="2"] {
+  background: var(--heat-2);
+}
+
+.ov-cal__legend .ov-heat[data-level="3"] {
+  background: var(--heat-3);
+}
+
+.ov-cal__legend .ov-heat[data-level="4"] {
+  background: var(--heat-4);
+}
+
+.ov-cal__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  color: var(--clay-600);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.ov-cal__open span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.ov-cal__open:hover {
+  color: var(--clay-700);
+}
+
+.ov-cal__open:hover span {
+  transform: translateX(2px);
+}
+
+/* --------------------------------------------------------------------------
+   3. Local budgets — the indigo slab showpiece
+   -------------------------------------------------------------------------- */
+
+.dark-panel.ov-usage {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px 22px 14px;
+  border-radius: 18px;
+}
+
+.ov-usage__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-width: 0;
+}
+
+.ov-usage__meta-label {
+  color: var(--indigo-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.dark-panel .ov-usage__settings {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  padding: 1px 0;
+  color: var(--indigo-300);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.dark-panel .ov-usage__settings span {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.dark-panel .ov-usage__settings:hover {
+  color: var(--indigo-200);
+}
+
+.dark-panel .ov-usage__settings:hover span {
+  transform: translateX(2px);
+}
+
+.ov-usage__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ov-usage__row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ov-usage__row--lead {
+  gap: 5px;
+}
+
+.ov-usage__lead {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "pct label"
+    "pct sub";
+  align-items: end;
+  column-gap: 12px;
+  min-width: 0;
+}
+
+.ov-usage__lead .ov-usage__pct {
+  grid-area: pct;
+}
+
+.ov-usage__lead .ov-usage__label {
+  grid-area: label;
+  align-self: end;
+}
+
+.ov-usage__lead .ov-usage__sub {
+  grid-area: sub;
+  align-self: start;
+}
+
+.ov-usage__pct {
+  display: inline-block;
+  color: var(--indigo-200);
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.ov-usage__pct-unit {
+  margin-left: 1px;
+  color: var(--indigo-300);
+  font-size: 1.45rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.ov-usage__pct--sm {
+  font-size: 1.25rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.ov-usage__pct--none {
+  color: var(--indigo-muted);
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.ov-usage__pct--sm.ov-usage__pct--none {
+  font-size: 1rem;
+}
+
+.ov-usage__label {
+  color: var(--indigo-200);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+
+.ov-usage__lead .ov-usage__label {
+  color: var(--indigo-300);
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.ov-usage__sub {
+  color: var(--indigo-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+.ov-usage__bar {
+  position: relative;
+  width: 100%;
+  height: 10px;
+  margin-top: 1px;
+  border-radius: var(--r-pill);
+  background: var(--indigo-800);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--indigo-300) 8%, transparent);
+}
+
+.ov-usage__bar--sm {
+  height: 6px;
+  margin-top: 0;
+}
+
+.ov-usage__fill {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--indigo-400), var(--indigo-300));
+  transform-origin: left center;
+  animation: ov-bar-grow 520ms var(--ease-out) both;
+  transition: width var(--dur-slow) var(--ease-out);
+}
+
+@keyframes ov-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.ov-usage__tick {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--indigo-200);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--indigo-950) 60%, transparent);
+  pointer-events: none;
+}
+
+.ov-usage__bar--sm .ov-usage__tick {
+  top: -3px;
+  bottom: -3px;
+}
+
+.ov-usage__detail {
+  color: var(--indigo-200);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.ov-usage__rest {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin-top: 1px;
+  padding-top: 9px;
+  border-top: 1px solid color-mix(in srgb, var(--indigo-300) 15%, transparent);
+}
+
+.ov-usage__rest:empty {
+  display: none;
+}
+
+.ov-usage__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ov-usage__names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  min-width: 0;
+}
+
+.ov-usage__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  min-width: 0;
+  color: var(--indigo-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.4;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.ov-usage__meta .ov-usage__detail {
+  font-size: 10px;
+}
+
+.ov-usage__reset {
+  color: var(--indigo-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.ov-usage__pace {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 2px 6px;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 5px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  color: var(--indigo-300);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.ov-usage__pace--good {
+  color: color-mix(in srgb, var(--good) 45%, var(--indigo-200));
+}
+
+.ov-usage__pace--warn {
+  color: color-mix(in srgb, var(--gold) 82%, var(--indigo-200));
+}
+
+.ov-usage__pace--even {
+  color: var(--indigo-300);
+}
+
+.ov-usage__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  min-width: 0;
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px solid color-mix(in srgb, var(--indigo-300) 15%, transparent);
+}
+
+.ov-usage__foot-reset {
+  color: var(--indigo-200);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.ov-usage__note {
+  margin: 0;
+  color: var(--indigo-muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.ov-usage__unavailable {
+  margin: 2px 0 0;
+  color: var(--indigo-muted);
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   4. Mini ledger cells beneath the slab
+   -------------------------------------------------------------------------- */
+
+.ov-mini {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+  padding: 8px 0 7px;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.ov-mini__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 0 0 0 16px;
+}
+
+.ov-mini__cell:first-child {
+  padding-left: 0;
+}
+
+.ov-mini__cell + .ov-mini__cell {
+  border-left: 1px solid var(--line);
+}
+
+.ov-mini__label {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.ov-mini__value {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.ov-mini__meta {
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
+   5. KPI ledger strip — rules, vertical hairlines, no boxes
+   -------------------------------------------------------------------------- */
+
+.ov-kpis,
+.ov-kpis.ov-stats {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  padding: 13px 0 12px;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: none;
+}
+
+.ov-kpis > .ov-kpi {
+  gap: 3px;
+  min-width: 0;
+  padding: 10px 18px 11px;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+
+.ov-kpis > .ov-kpi:nth-child(5n+1) {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.ov-kpis > .ov-kpi:nth-child(5n) {
+  padding-right: 0;
+}
+
+.ov-kpis > .ov-kpi:nth-child(n+6) {
+  border-top: 1px solid var(--line);
+}
+
+.ov-kpi .stat__label {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.ov-kpi .stat__value {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "tnum" 1;
+  font-optical-sizing: auto;
+  overflow-wrap: anywhere;
+}
+
+.ov-kpi .stat__meta {
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.ov-kpis > .ov-kpi--warn .stat__label {
+  color: var(--clay-700);
+}
+
+.ov-kpis > .ov-kpi--warn .stat__value {
+  color: var(--warn);
+}
+
+/* --------------------------------------------------------------------------
+   6. Lower plates — attribution ledger + margin notes
+   -------------------------------------------------------------------------- */
+
+.ov-lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.ov-lower--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ov-plate__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  min-width: 0;
+  margin-bottom: 10px;
+}
+
+.ov-plate__title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.ov-plate__meta,
+.ov-attr__meta {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+}
+
+/* --- Attribution plate ------------------------------------------------ */
+
+.card.ov-attr {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px 26px 18px;
+}
+
+.ov-attr__mix {
+  min-width: 0;
+  margin-bottom: 14px;
+}
+
+.ov-attr__grid {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 28px;
+  align-content: start;
+  min-width: 0;
+}
+
+.ov-attr__card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.ov-attr__card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+  min-width: 0;
+  margin-bottom: 1px;
+}
+
+.ov-attr__title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.ov-attr__card-head .ov-attr__meta {
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+.ov-attr__rows {
+  min-width: 0;
+}
+
+.ov-attr__rows .bar-rows {
+  gap: 0;
+}
+
+.ov-attr__rows .bar-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "head num"
+    "meta meta"
+    "track track";
+  gap: 1px 12px;
+  align-items: baseline;
+  padding: 5px 0 6px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.ov-attr__rows .bar-row:last-child {
+  padding-bottom: 2px;
+  border-bottom: 0;
+}
+
+.ov-attr__rows .bar-row__head {
+  grid-area: head;
+  padding-top: 0;
+}
+
+.ov-attr__rows .bar-row__label {
+  overflow: visible;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  white-space: normal;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+
+.ov-attr__rows .bar-row__value {
+  display: contents;
+}
+
+.ov-attr__rows .bar-row__num {
+  grid-area: num;
+  justify-self: end;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.ov-attr__rows .bar-row__meta {
+  grid-area: meta;
+  padding-top: 1px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.ov-attr__rows .bar-row__track {
+  grid-area: track;
+  height: 5px;
+  margin-top: 4px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--tile) 72%, var(--sheet));
+}
+
+.ov-attr__note {
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.ov-attr__note[hidden] {
+  display: none;
+}
+
+.ov-muted {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+/* --- Insights plate — margin notes ------------------------------------ */
+
+.card.ov-insights-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px 26px 18px;
+}
+
+.ov-insights {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ov-insight {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr);
+  align-items: start;
+  gap: 0 11px;
+  min-width: 0;
+  padding: 10px 0 11px;
+  border-top: 1px solid var(--line);
+}
+
+.ov-insight:first-child {
+  padding-top: 2px;
+  border-top: 0;
+}
+
+.ov-insight:last-child {
+  padding-bottom: 0;
+}
+
+.ov-insight__dot {
+  width: 7px;
+  height: 7px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--clay-500);
+}
+
+.ov-insight--neutral .ov-insight__dot {
+  background: var(--clay-500);
+}
+
+.ov-insight--good .ov-insight__dot {
+  background: var(--good);
+}
+
+.ov-insight--warn .ov-insight__dot {
+  background: var(--warn);
+}
+
+.ov-insight__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ov-insight__title {
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+
+.ov-insight__detail {
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
+   7. Daily rhythm plate — columns + hour × weekday heat
+   -------------------------------------------------------------------------- */
+
+.card.ov-heat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px 26px 16px;
+}
+
+.ov-heat__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: 22px 30px;
+  align-items: start;
+  min-width: 0;
+}
+
+.ov-daily {
+  min-width: 0;
+}
+
+.ov-daily__chart {
+  min-width: 0;
+}
+
+.ov-daily__chart .col-chart__scroll {
+  padding: 3px 4px 5px;
+}
+
+.ov-daily__chart .col-chart__bar,
+.ov-daily__chart .col-chart__label {
+  max-width: 44px;
+}
+
+.ov-daily__chart .empty {
+  align-items: flex-start;
+  padding: 12px 0 8px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+}
+
+.ov-daily__note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.ov-heat__block {
+  min-width: 0;
+}
+
+.ov-subtitle {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.ov-heat__host {
+  min-width: 0;
+}
+
+.ov-heat__host .heat-grid__scroll {
+  padding: 4px 4px 5px;
+}
+
+/* --------------------------------------------------------------------------
+   8. Empty ledger — editorial empty plate + slab
+   -------------------------------------------------------------------------- */
+
+.ov-empty-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.card.ov-empty-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 32px 34px 28px;
+}
+
+.ov-empty-card .empty {
+  padding: 8px 0 4px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.ov-empty-card .empty__icon {
+  background: color-mix(in srgb, var(--clay-500) 12%, var(--tile));
+  color: var(--clay-600);
+}
+
+.ov-empty-card .empty__title {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.ov-empty-card .empty__msg {
+  max-width: 48ch;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.ov-empty-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+/* --------------------------------------------------------------------------
+   9. Day drawer — clean folio
+   -------------------------------------------------------------------------- */
+
+.ov-drawer,
+.ov-day {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.ov-day__tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  min-width: 0;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.ov-day-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 10px 14px 11px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ov-day-tile--wide {
+  grid-column: 1 / -1;
+  padding: 9px 0 11px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ov-day-tile:nth-child(even) {
+  padding-right: 14px;
+  padding-left: 0;
+}
+
+.ov-day-tile:nth-child(odd):not(.ov-day-tile--wide) {
+  border-left: 1px solid var(--line);
+}
+
+.ov-day-tile:nth-last-child(-n+2) {
+  padding-bottom: 12px;
+  border-bottom: 0;
+}
+
+.ov-day-tile__label {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.ov-day-tile__value {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.ov-day-tile--wide .ov-day-tile__value {
+  font-size: 2rem;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.ov-day-tile__value--danger {
+  color: var(--danger);
+}
+
+.ov-day-tile__sub {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.ov-day__section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ov-day__heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.ov-day__heading::after {
+  content: "";
+  flex: 1 1 24px;
+  height: 1px;
+  background: var(--line);
+}
+
+.ov-day__mix {
+  min-width: 0;
+}
+
+.ov-day__rows {
+  min-width: 0;
+}
+
+.ov-day__rows .bar-row {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.ov-day__rows .bar-row:last-child {
+  border-bottom: 0;
+}
+
+.ov-day__rows .bar-row__label {
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.ov-day__rows .bar-row__num {
+  font-size: 11.5px;
+}
+
+.ov-day__rows .bar-row__meta {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.ov-day__sessions {
+  min-width: 0;
+}
+
+.ov-day__session-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ov-day-session {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 9px 4px 9px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: var(--r-xs);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.ov-day-session:last-child {
+  border-bottom: 0;
+}
+
+.ov-day-session:hover {
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+
+.ov-day-session__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ov-day-session__title {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.ov-day-session:hover .ov-day-session__title {
+  color: var(--clay-600);
+}
+
+.ov-day-session__meta {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+.ov-day-session__tokens {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.ov-day-session__chev {
+  display: inline-flex;
+  align-items: center;
+  color: var(--faint);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.ov-day-session:hover .ov-day-session__chev {
+  color: var(--clay-600);
+  transform: translateX(2px);
+}
+
+.ov-day-session:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  box-shadow: var(--focus-ring);
+}
+
+.ov-day__empty {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.ov-day__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.ov-day__foot:empty {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   10. Responsive — ledger reflows, hero collapses below 980px
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .ov-kpis,
+  .ov-kpis.ov-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ov-kpis > .ov-kpi {
+    padding: 10px 16px 11px;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .ov-kpis > .ov-kpi:nth-child(5n+1) {
+    padding-left: 16px;
+    border-left: 1px solid var(--line);
+  }
+
+  .ov-kpis > .ov-kpi:nth-child(5n) {
+    padding-right: 16px;
+  }
+
+  .ov-kpis > .ov-kpi:nth-child(n+6) {
+    border-top: 0;
+  }
+
+  .ov-kpis > .ov-kpi:nth-child(4n+1) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .ov-kpis > .ov-kpi:nth-child(4n) {
+    padding-right: 0;
+  }
+
+  .ov-kpis > .ov-kpi:nth-child(n+5) {
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 980px) {
+  .ov-hero,
+  .ov-empty-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  .ov-heat__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .ov-lower {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .ov-kpis,
+  .ov-kpis.ov-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 11px 0 10px;
+  }
+
+  .ov-kpis > .ov-kpi,
+  .ov-kpis > .ov-kpi:nth-child(5n+1),
+  .ov-kpis > .ov-kpi:nth-child(5n),
+  .ov-kpis > .ov-kpi:nth-child(4n+1),
+  .ov-kpis > .ov-kpi:nth-child(4n),
+  .ov-kpis > .ov-kpi:nth-child(n+5),
+  .ov-kpis > .ov-kpi:nth-child(n+6) {
+    padding: 10px 14px 11px;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+
+  .ov-kpis > .ov-kpi:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .ov-kpis > .ov-kpi:nth-child(even) {
+    padding-right: 0;
+  }
+
+  .ov-kpis > .ov-kpi:nth-child(-n+2) {
+    border-top: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .card.ov-calendar,
+  .card.ov-attr,
+  .card.ov-insights-card,
+  .card.ov-heat {
+    padding: 16px 16px 14px;
+  }
+
+  .dark-panel.ov-usage {
+    padding: 15px 16px 13px;
+  }
+
+  .card.ov-empty-card {
+    padding: 24px 18px 22px;
+  }
+
+  .ov-cal__title {
+    font-size: 1.4rem;
+  }
+
+  .ov-cal__figure {
+    font-size: 2.25rem;
+  }
+
+  .ov-cal__open {
+    font-size: 12px;
+  }
+
+  .ov-cal__streaks {
+    font-size: 10.5px;
+  }
+
+  .ov-cal__aside {
+    flex-basis: 100%;
+  }
+
+  .ov-cal__aside-item {
+    padding-left: 14px;
+  }
+
+  .ov-cal__aside-item + .ov-cal__aside-item {
+    margin-left: 14px;
+    padding-left: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .ov-cal__headline {
+    align-items: flex-start;
+  }
+
+  .ov-cal__mix {
+    flex: 1 1 100%;
+    align-items: flex-start;
+    gap: 5px;
+    margin-left: 0;
+    padding-bottom: 0;
+  }
+
+  .ov-cal__mix-note {
+    text-align: left;
+  }
+
+  .ov-attr__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .ov-usage__pct {
+    font-size: 2.3rem;
+  }
+
+  .ov-usage__lead .ov-usage__label {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ov-kpis > .ov-kpi,
+  .ov-kpis > .ov-kpi:nth-child(odd),
+  .ov-kpis > .ov-kpi:nth-child(even) {
+    padding-top: 9px;
+    padding-bottom: 10px;
+  }
+
+  .ov-kpis > .ov-kpi:nth-child(odd) {
+    padding-right: 10px;
+  }
+
+  .ov-kpis > .ov-kpi:nth-child(even) {
+    padding-left: 10px;
+  }
+
+  .ov-kpi .stat__value {
+    font-size: 1.7rem;
+  }
+
+  .ov-mini__cell {
+    padding-left: 12px;
+  }
+
+  .ov-cal__aside-item,
+  .ov-cal__aside-item + .ov-cal__aside-item {
+    margin-left: 12px;
+    padding-left: 12px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. Reduced motion
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ov-usage__fill {
+    animation: none;
+    transition: none;
+  }
+
+  .dark-panel .ov-usage__settings span,
+  .ov-cal__open span,
+  .ov-day-session,
+  .ov-day-session__title,
+  .ov-day-session__chev {
+    transition: none;
+  }
+
+  .dark-panel .ov-usage__settings:hover span,
+  .ov-cal__open:hover span,
+  .ov-day-session:hover .ov-day-session__chev {
+    transform: none;
+  }
+}

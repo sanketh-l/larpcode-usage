@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output (installer, unpacked app, blockmaps)
+dist/
+build/
+
+# Local runtime data (ledger, settings, SQLite files)
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+
+# Local tooling / logs / OS files
+.impeccable/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

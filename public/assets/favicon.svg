@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="LarpCode Usage">
+  <title>LarpCode Usage</title>
+  <!-- vermilion clay tile -->
+  <rect x="1" y="1" width="30" height="30" rx="8" fill="#DF5736"/>
+  <!-- simplified 3x3 dot-matrix: quiet cells (clay-ink at reduced opacity) -->
+  <g fill="#190C07" fill-opacity="0.32">
+    <rect x="13.3" y="6.4" width="5.4" height="5.4" rx="1.8"/>
+    <rect x="20.2" y="6.4" width="5.4" height="5.4" rx="1.8"/>
+    <rect x="13.3" y="13.3" width="5.4" height="5.4" rx="1.8"/>
+    <rect x="20.2" y="13.3" width="5.4" height="5.4" rx="1.8"/>
+  </g>
+  <!-- lit cells (chalk paper): bold 5-dot "L" -->
+  <g fill="#F1EFE9">
+    <rect x="6.4" y="6.4" width="5.4" height="5.4" rx="1.8"/>
+    <rect x="6.4" y="13.3" width="5.4" height="5.4" rx="1.8"/>
+    <rect x="6.4" y="20.2" width="5.4" height="5.4" rx="1.8"/>
+    <rect x="13.3" y="20.2" width="5.4" height="5.4" rx="1.8"/>
+    <rect x="20.2" y="20.2" width="5.4" height="5.4" rx="1.8"/>
+  </g>
+</svg>
